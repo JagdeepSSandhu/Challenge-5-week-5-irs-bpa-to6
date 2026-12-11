@@ -1,0 +1,25 @@
+{
+  "model": "course.learner_24.case_selection_model",
+  "model_description": "SI Class model",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "05117c3db756414991d1cd15bc0466c0",
+      "description": "Original champion model trained using the course.returns.model_train dataset and the Week 4 feature set."
+    },
+    {
+      "version": "2",
+      "run_id": "68e33e9013ac4b8094edd73fd928fec6",
+      "description": "second comment"
+    },
+    {
+      "version": "3",
+      "run_id": "0cc69623efbe46b0a1184c9716c2b77a",
+      "description": "Version 3 was trained without the other income field (other_income_amt). The case review team found that version 1 selected 14 of 15 confirmed cases, whereas version 3 selected only 8 of 15. Recall declined from 93.33% to 53.33%. Six identified missed cases had other income above $15,000, including CS-2026-0412. Therefore, version 1 was restored as champion."
+    }
+  ],
+  "read_at": "2026-12-11T17:14:08+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "feature": "other_income_amt",
+  "training_average": 7584.05,
+  "batch_average": 14959.356,
+  "action": "retrain",
+  "reason": "The other_income_amt feature increased by 97.25% compared with the training data. This feature was also associated with reduced recall in the earlier candidate model. Retrain using representative later-season labelled data and evaluate the new candidate against the current champion. Monitor recall, false negative rate and future feature drift before promoting the new model."
+}

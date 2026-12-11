@@ -1,22 +1,29 @@
-# Is the endpoint answering? (part 4)
-
-Read these from **Serving > trainer-case-selection > Metrics**, with the time range set to cover your burst (cell 11 prints when it started and ended, in UTC: right after the burst, **Last 30 mins** covers it). Hover over a point to read its value. `calls.json`, written by cell 11, keeps your twenty calls and what came back.
-
-The endpoint is shared and its charts may not show your broken calls: `calls.json` is the record of your own failures.
+Observation date: December 11, 2026
+Dashboard time range: 8:20 AM - 8:50 AM Pacific Time
+Experiment time: approximately 8:48 AM Pacific Time
 
 | Number | Value | Unit |
 |---|---|---|
-| Request rate (chart: Response rate) | | per second |
-| Error rate (chart: Response error rates; add the 4XX and 5XX lines) | | per second |
-| Latency P50 (chart: Latency, p50) | | ms |
-| Latency P99 (chart: Latency, p99) | | ms |
+| Request rate | ~0.12 | per second |
+| Error rate (4XX + 5XX) | ~0.017 | per second |
+| Latency P50 | ~10 | ms |
+| Latency P99 | ~39 | ms |
 
-Failures I caused on purpose: <!-- how many of your twenty calls were broken, and which -->
+Failures I caused on purpose: 3 out of 20 calls.
 
-Share of my unbroken calls that failed: <!-- a percentage; cell 11 prints it -->
+- Call 4: Incorrect authentication token (HTTP 401).
+- Call 11: Required field omitted (HTTP 400).
+- Call 17: Deliberately short timeout (no HTTP status).
 
-Is the endpoint answering as it should, against the limits in README.md? Write yes or no after "Verdict:".
+All three deliberately broken calls returned `no score now`.
 
-Verdict:
+Share of my unbroken calls that failed: 0% (0 out of 17).
 
-Why: <!-- one or two sentences: which numbers decide it, and why your own broken calls don't count against the endpoint -->
+Verdict: Yes
+
+Why: All 17 normal requests succeeded, giving an unexpected
+failure rate of 0%, below the allowed limit of 15%.
+The observed P99 latency was well below 30,000 ms.
+The three deliberately broken calls do not count against
+the endpoint because they were intentionally introduced
+to verify failure handling.
